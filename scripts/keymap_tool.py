@@ -53,7 +53,12 @@ RGB_LABELS = {"RGB_TOG": "RGB ON/OFF", "RGB_HUI": "HUE+", "RGB_HUD": "HUE-",
 MOD_KEYS = {"SHIFT", "CTRL", "ALT", "GUI"}
 
 
+SHORTCUT_LABELS = {"LC(LS(C))": "TERM COPY", "LC(LS(V))": "TERM PASTE"}
+
+
 def key_label(code):
+    if code in SHORTCUT_LABELS:
+        return SHORTCUT_LABELS[code]
     m = re.fullmatch(r"(\w\w)\((.+)\)", code)
     if m and m.group(1) in MOD_FUNCS:
         return MOD_FUNCS[m.group(1)] + "+" + key_label(m.group(2))
@@ -88,6 +93,12 @@ def binding_label(b):
         return f"{key_label(args[0])} / {key_label(args[1])}"
     if beh == "&scroll_enc":
         return "SCROLL ↑ / ↓"
+    if beh == "&hscroll_enc":
+        return "SCROLL → / ←"
+    if beh == "&bootloader":
+        return "BOOT"
+    if beh == "&sys_reset":
+        return "RESET"
     return b.lstrip("&")
 
 
@@ -217,8 +228,10 @@ def key_class(b):
         return "none"
     if beh in ("&mo", "&to", "&tog", "&sl", "&lt"):
         return "layer"
-    if beh in ("&bt", "&rgb_ug", "&ext_power"):
+    if beh in ("&bt", "&rgb_ug", "&ext_power", "&bootloader", "&sys_reset"):
         return "sys"
+    if beh == "&kp" and b.split()[1] in SHORTCUT_LABELS:
+        return "mod"
     if lab in MOD_KEYS or ("+" in lab and len(lab) > 1 and not lab.startswith(("HUE", "SAT", "BRIGHT", "EFFECT", "SPEED"))):
         return "mod"
     return "key"
@@ -230,6 +243,9 @@ def wrap(label, maxc=7):
     if "+" in label:
         a, b = label.split("+", 1)
         return [a + "+", b]
+    if " " in label:
+        a, b = label.split(" ", 1)
+        return [a, b]
     if "_" in label:
         a, b = label.split("_", 1)
         return [a, b]
@@ -270,6 +286,8 @@ def draw_layer(name, bindings, sensors, y0, src_note):
             cw, ccw = [s.strip() for s in lab.split("/")] if "/" in lab else (lab, "")
             if b.startswith("&scroll_enc"):
                 cw, ccw = "SCROLL ↑", "SCROLL ↓"
+            if b.startswith("&hscroll_enc"):
+                cw, ccw = "SCROLL →", "SCROLL ←"
             x = PAD + (6.6 if side == "left" else 6 + HALF_GAP - 0.6) * U
             parts.append(f'<text class="knob" x="{x}" y="{top + 1.15 * U}">↻ {html.escape(cw)}</text>')
             parts.append(f'<text class="knob" x="{x}" y="{top + 1.15 * U + 16}">↺ {html.escape(ccw)}</text>')

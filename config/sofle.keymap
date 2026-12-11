@@ -31,6 +31,14 @@
             bindings = <&msc MOVE_Y(SCROLL_SPEED)>, <&msc MOVE_Y(-SCROLL_SPEED)>;
             tap-ms = <24>;
         };
+
+        // Same as scroll_enc, but sideways: clockwise = right, counter-clockwise = left
+        hscroll_enc: hscroll_encoder {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc MOVE_X(SCROLL_SPEED)>, <&msc MOVE_X(-SCROLL_SPEED)>;
+            tap-ms = <24>;
+        };
     };
 
    // Activate ADJUST layer by pressing raise and lower
@@ -46,7 +54,7 @@
         compatible = "zmk,keymap";
 
         default_layer {
-            display-name = "default";
+            display-name = "BASE";
 // | ESC       | 1      | 2             | 3        | 4        | 5                                     | 6         | 7          | 8              | 9        | 0        | BKSPC    |
 // | TAB       | Q      | W             | E        | R        | T                                     | Y         | U          | I              | O        | P        | DEL      |
 // | SHIFT     | A      | S             | D        | F        | G                                     | H         | J          | K              | L        | ;        | '        |
@@ -64,7 +72,7 @@
         };
 
         lower_layer {
-            display-name = "lower";
+            display-name = "LOWER";
 // |           | F1        | F2        | F3       | F4       | F5                            | F6        | F7       | F8        | F9        | F10      | F11      |
 // | `         | 1         | 2         | 3        | 4        | 5                             | 6         | 7        | 8         | 9         | 0        | F12      |
 // |           | !         | @         | #        | $        | %                             | ^         | &        | *         | (         | )        | PIPE     |
@@ -78,39 +86,39 @@
                              &trans      &trans     &trans     &trans      &trans     &trans   &trans      &trans     &trans      &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &hscroll_enc>;
         };
 
         raise_layer {
-            display-name = "raise";
-// | BTCLR      | BT1          | BT2          | BT3          | BT4          | BT5                              |           |          |          |           |         |          |
-// |            | INS          | PSCR         | MENU         |              |                                  | PGUP      |          | ↑        |           | 0       |          |
-// |            | ALT          | CTRL         | SHIFT        |              | CAPS                             | PGDN      | ←        | ↓        | →         | DEL     | BKSPC    |
-// |            | UNDO         | CUT          | COPY         | PASTE        |              |          |        |           |          |          |           |         |          |
-//                             |              |              |              |              |          |        |           |          |          |           |
+            display-name = "RAISE";
+// | BTCLR      | BT1          | BT2           | BT3           | BT4          | BT5                              |           |          |          |           |         |          |
+// |            | INS          | PSCR          | MENU          |              |                                  | PGUP      |          | ↑        |           | 0       |          |
+// |            | ALT          | TERM COPY     | TERM PASTE    |              | CAPS                             | PGDN      | ←        | ↓        | →         | DEL     | BKSPC    |
+// |            | UNDO         | CUT           | COPY          | PASTE        |              |          |        |           |          |          |           |         |          |
+//                             |               |               |              |              |          |        |           |          |          |           |
             bindings = <
-     &bt BT_CLR   &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4                       &trans      &trans     &trans     &trans      &trans    &trans
-     &trans       &kp INS        &kp PSCRN      &kp K_CMENU    &trans         &trans                             &kp PG_UP   &trans     &kp UP     &trans      &kp N0    &trans
-     &trans       &kp LALT       &kp LCTRL      &kp LSHFT      &trans         &kp CLCK                           &kp PG_DN   &kp LEFT   &kp DOWN   &kp RIGHT   &kp DEL   &kp BSPC
-     &trans       &kp K_UNDO     &kp K_CUT      &kp K_COPY     &kp K_PASTE    &trans         &trans     &trans   &trans      &trans     &trans     &trans      &trans    &trans
-                                 &trans         &trans         &trans         &trans         &trans     &trans   &trans      &trans     &trans     &trans
+     &bt BT_CLR   &bt BT_SEL 0   &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3   &bt BT_SEL 4                       &trans      &trans     &trans     &trans      &trans    &trans
+     &trans       &kp INS        &kp PSCRN       &kp K_CMENU     &trans         &trans                             &kp PG_UP   &trans     &kp UP     &trans      &kp N0    &trans
+     &trans       &kp LALT       &kp LC(LS(C))   &kp LC(LS(V))   &trans         &kp CLCK                           &kp PG_DN   &kp LEFT   &kp DOWN   &kp RIGHT   &kp DEL   &kp BSPC
+     &trans       &kp K_UNDO     &kp K_CUT       &kp K_COPY      &kp K_PASTE    &trans         &trans     &trans   &trans      &trans     &trans     &trans      &trans    &trans
+                                 &trans          &trans          &trans         &trans         &trans     &trans   &trans      &trans     &trans     &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
         };
 
         adjust_layer {
-            display-name = "adjust";
-// | BTCLR             | BT1             | BT2             | BT3             | BT4             | BT5                                         |       |       |       |       |       |       |
-// | EXTPWR            | HUE-            | HUE+            | SAT-            | SAT+            | EFFECT+                                     |       |       |       |       |       |       |
-// |                   | BRIGHT-         | BRIGHT+         |                 |                 |                                             |       |       |       |       |       |       |
-// |                   |                 |                 |                 |                 |                 | RGB ON/OFF        |       |       |       |       |       |       |       |
+            display-name = "ADJUST";
+// | BTCLR             | BT1             | BT2             | BT3             | BT4             | BT5                                         |       |       |       |       |       |             |
+// | EXTPWR            | HUE-            | HUE+            | SAT-            | SAT+            | EFFECT+                                     |       |       |       |       |       |             |
+// |                   | BRIGHT-         | BRIGHT+         |                 |                 |                                             |       |       |       |       |       |             |
+// | BOOT              |                 |                 |                 |                 |                 | RGB ON/OFF        |       |       |       |       |       |       | BOOT        |
 //                                       |                 |                 |                 |                 |                   |       |       |       |       |       |
             bindings = <
      &bt BT_CLR          &bt BT_SEL 0      &bt BT_SEL 1      &bt BT_SEL 2      &bt BT_SEL 3      &bt BT_SEL 4                                  &none   &none   &none   &none   &none   &none
      &ext_power EP_TOG   &rgb_ug RGB_HUD   &rgb_ug RGB_HUI   &rgb_ug RGB_SAD   &rgb_ug RGB_SAI   &rgb_ug RGB_EFF                               &none   &none   &none   &none   &none   &none
      &none               &rgb_ug RGB_BRD   &rgb_ug RGB_BRI   &none             &none             &none                                         &none   &none   &none   &none   &none   &none
-     &none               &none             &none             &none             &none             &none             &rgb_ug RGB_TOG     &none   &none   &none   &none   &none   &none   &none
+     &bootloader         &none             &none             &none             &none             &none             &rgb_ug RGB_TOG     &none   &none   &none   &none   &none   &none   &bootloader
                                            &none             &none             &none             &none             &none               &none   &none   &none   &none   &none
             >;
         };
