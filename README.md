@@ -8,7 +8,8 @@ ZMK firmware config for my wireless Sofle split keyboard (nice!nano v2, OLEDs, t
 
 - **Knobs:** left = volume, right = mouse-wheel scroll (one notch per click). Hold **LOWER** for horizontal scroll.
 - **Layers:** BASE, LOWER (symbols / F-keys), RAISE (Bluetooth, navigation, editing), ADJUST (hold LOWER + RAISE: RGB, bootloader).
-- **RAISE:** terminal copy/paste (Ctrl+Shift+C / V) sits directly above the regular COPY / PASTE keys.
+- **RAISE:** Ctrl+Z / X / C / V on the bottom-left row, with terminal copy/paste (Ctrl+Shift+C / V) directly above COPY / PASTE. RAISE + T opens a terminal (Ctrl+Alt+T).
+- **Shifted symbols on LOWER** (`! @ # $ % ^ & * ( ) | + { } :`) use the `&sym` macro. It presses Shift a few ms before the key and releases it a few ms after, so Vietnamese input (ibus-bamboo) doesn't turn them into numbers. Holding the key still auto-repeats.
 - **BOOT:** on ADJUST, in the bottom-outer corner of each half. Puts that half into bootloader mode for flashing.
 
 ## Config highlights

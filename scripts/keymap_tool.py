@@ -50,10 +50,15 @@ MOD_FUNCS = {"LS": "SHIFT", "RS": "SHIFT", "LC": "CTRL", "RC": "CTRL",
 RGB_LABELS = {"RGB_TOG": "RGB ON/OFF", "RGB_HUI": "HUE+", "RGB_HUD": "HUE-",
               "RGB_SAI": "SAT+", "RGB_SAD": "SAT-", "RGB_BRI": "BRIGHT+", "RGB_BRD": "BRIGHT-",
               "RGB_EFF": "EFFECT+", "RGB_EFR": "EFFECT-", "RGB_SPI": "SPEED+", "RGB_SPD": "SPEED-"}
+SHIFTED = {"N1": "!", "N2": "@", "N3": "#", "N4": "$", "N5": "%", "N6": "^", "N7": "&",
+           "N8": "*", "N9": "(", "N0": ")", "BSLH": "|", "EQUAL": "+", "LBKT": "{",
+           "RBKT": "}", "SEMI": ":", "GRAVE": "~", "MINUS": "_", "SQT": '"', "COMMA": "<",
+           "DOT": ">", "FSLH": "?"}
 MOD_KEYS = {"SHIFT", "CTRL", "ALT", "GUI"}
 
 
-SHORTCUT_LABELS = {"LC(LS(C))": "TERM COPY", "LC(LS(V))": "TERM PASTE"}
+SHORTCUT_LABELS = {"LC(LS(C))": "TERM COPY", "LC(LS(V))": "TERM PASTE", "LC(LA(T))": "TERMINAL",
+                   "LC(Z)": "UNDO", "LC(X)": "CUT", "LC(C)": "COPY", "LC(V)": "PASTE"}
 
 
 def key_label(code):
@@ -73,6 +78,8 @@ def binding_label(b):
     beh, args = parts[0], parts[1:]
     if beh == "&kp":
         return key_label(args[0])
+    if beh == "&sym":
+        return SHIFTED.get(args[0], "SHIFT+" + key_label(args[0]))
     if beh in ("&trans", "&none"):
         return ""
     if beh in ("&mo", "&to", "&tog", "&sl"):
@@ -237,7 +244,7 @@ def key_class(b):
     return "key"
 
 
-def wrap(label, maxc=7):
+def wrap(label, maxc=8):
     if len(label) <= maxc:
         return [label]
     if "+" in label:
